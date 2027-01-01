@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ingresar · CatalogOnline</title>
+  <link rel="stylesheet" href="css/login.css?v=2">
+</head>
+<body class="login-page">
+  <main class="login-wrap">
+    <section class="login-card">
+      <div class="login-logo">🛍️</div>
+      <h1>CatalogOnline</h1>
+      <p class="login-sub">Tu catálogo con pedidos por WhatsApp</p>
+
+      <!-- novalidate y sin required: SOLO PARA PRUEBAS, permite entrar con los campos vacíos.
+           Antes de publicar, sacar novalidate y volver a poner required en los dos inputs. -->
+      <form id="form-login-local" class="login-form" novalidate>
+        <input
+          id="email"
+          class="login-input"
+          type="email"
+          placeholder="Correo"
+          autocomplete="username"
+        >
+        <input
+          id="password"
+          class="login-input"
+          type="password"
+          placeholder="Contraseña"
+          autocomplete="current-password"
+        >
+        <button class="btn-local" type="submit">Ingresar</button>
+      </form>
+
+      <div class="login-separador">o</div>
+
+      <button id="btn-login-google" class="btn-google" type="button">
+        <span class="google-g">G</span>
+        <span>Continuar con Google</span>
+      </button>
+
+      <p id="login-estado" class="login-estado" aria-live="polite"></p>
+
+      <div class="aviso-drive">
+        <strong>¿Por qué te pedimos Drive?</strong>
+        <p>Las fotos de tus productos se guardan en tu propio Google Drive,
+        en la carpeta <b>CatalogOnline_Fotos</b>. No tocamos el resto de tus archivos.</p>
+      </div>
+
+      <a class="login-volver" href="index.html">← Ver catálogo sin entrar</a>
+    </section>
+  </main>
+
+  <script type="module" src="js/login.js?v=2"></script>
+</body>
+</html>

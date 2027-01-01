@@ -1,0 +1,77 @@
+===================================================================
+DOCUMENTACIÓN Y RESUMEN DEL PROYECTO: CATALOGONLINE
+===================================================================
+
+1. ¿QUÉ ES ESTA APLICACIÓN?
+-------------------------------------------------------------------
+Es una aplicación web de catálogo online interactivo y tienda ligera 
+(e-commerce sin necesidad de backend complejo), desarrollada con HTML, 
+CSS y JavaScript puro (Vanilla JS). Permite mostrar productos, 
+gestionar un carrito de compras, almacenar datos de forma local en el 
+navegador y concretar pedidos directamente a través de WhatsApp. 
+Además, incluye un panel de administración independiente para gestionar 
+el contenido del catálogo.
+
+2. ¿QUÉ HACE? (FUNCIONALIDADES PRINCIPALES)
+-------------------------------------------------------------------
+* Vista de Catálogo (Tienda): Muestra los productos disponibles con 
+  sus detalles, organizados de forma visual e interactiva.
+* Carrito de Compras: Permite a los clientes agregar, quitar o 
+  modificar la cantidad de productos seleccionados antes de comprar.
+* Cierre de Pedido por WhatsApp: Toma el detalle del carrito y genera 
+  un mensaje automático listo para enviar por WhatsApp al vendedor.
+* Panel de Administración (admin.html): Permite gestionar, agregar, 
+  editar o eliminar productos y configurar parámetros de la tienda 
+  sin necesidad de tocar el código fuente.
+* Persistencia Local (Storage): Utiliza el almacenamiento local del 
+  navegador (localStorage) para guardar tanto los cambios del 
+  administrador como el estado del carrito de compras del usuario.
+* Interfaz Modular: Separa la lógica de la vista, la configuración, 
+  los datos y el manejo de la interfaz (UI) en archivos distintos.
+
+3. ¿A QUÉ PÚBLICO ESTÁ APUNTADO?
+-------------------------------------------------------------------
+Esta aplicación es ideal para:
+* Emprendedores y PyMEs: Negocios locales que quieren digitalizar 
+  sus ventas sin pagar comisiones de plataformas o costos mensuales 
+  de servidores y bases de datos.
+* Comercios con atención personalizada: Tiendas de ropa, gastronomía, 
+  reventa, ferreterías o bazares que ya cierran sus ventas por WhatsApp 
+  y quieren reemplazar el envío de PDFs pesados o listas de precios.
+* Proyectos independientes / Portfolios: Desarrolladores o vendedores 
+  que buscan una solución rápida, liviana (poco más de 50 KB en total) 
+  y fácil de subir a cualquier hosting gratuito o compartido.
+
+4. LISTA DE ARCHIVOS Y SU FUNCIÓN (14 archivos en total)
+-------------------------------------------------------------------
+[Vistas HTML]
+- index.html (3.44 KB): Página principal donde los clientes ven el 
+  catálogo y arman su pedido.
+- admin.html (7.09 KB): Panel de control para administrar productos 
+  y configuraciones.
+
+[Estilos CSS]
+- css/style.css (6.40 KB): Diseño visual de la tienda pública.
+- css/admin.css (4.93 KB): Diseño visual del panel de administración.
+
+[Lógica JavaScript]
+- js/app.js (7.35 KB): Archivo principal que conecta y coordina el 
+  funcionamiento de la tienda.
+- js/admin.js (13.07 KB): Lógica completa del panel de administración.
+- js/catalogo.js (2.68 KB): Manejo de la visualización, renderizado 
+  y lógica de los productos en el catálogo.
+- js/ui.js (1.46 KB): Funciones de interfaz de usuario (modales, 
+  mensajes, interacción visual).
+- js/datos.js (1.20 KB): Base de datos inicial o estructura de los 
+  productos por defecto.
+- js/storage.js (1.15 KB): Gestión del guardado y lectura de datos 
+  en el navegador (localStorage).
+- js/whatsapp.js (1.08 KB): Armado del texto del pedido y redirección 
+  a la API de WhatsApp.
+- js/carrito.js (1.05 KB): Lógica para sumar, restar, eliminar y 
+  calcular totales en el carrito.
+- js/config.js (0.62 KB): Ajustes generales del proyecto (como el 
+  número de WhatsApp, nombre del local, etc.).
+
+[Otros]
+- map.txt (0.14 KB): Archivo de referencia interna original.

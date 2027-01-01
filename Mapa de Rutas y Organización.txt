@@ -1,0 +1,30 @@
+===================================================================
+MAPA DE RUTA Y ORGANIZACIÓN DE ARCHIVOS - CatalogOnline
+===================================================================
+
+CatalogOnline/
+│
+├── index.html          # Página principal (Catálogo para clientes)
+├── admin.html          # Panel de administración (Gestión de tienda)
+├── map.txt             # Referencia interna original
+│
+├── css/                # Carpeta de hojas de estilo (Diseño)
+│   ├── style.css       # Estilos de la tienda pública
+│   └── admin.css       # Estilos del panel de administración
+│
+└── js/                 # Carpeta de scripts (Lógica y funcionalidad)
+    ├── app.js          # Controlador principal de la aplicación
+    ├── admin.js        # Lógica del panel de administración
+    ├── catalogo.js     # Renderizado y gestión de la vista de productos
+    ├── carrito.js      # Funcionalidad del carrito de compras
+    ├── config.js       # Variables y configuración general
+    ├── datos.js        # Datos iniciales de los productos
+    ├── storage.js      # Guardado local en el navegador (localStorage)
+    ├── ui.js           # Interacción y componentes visuales (UI)
+    └── whatsapp.js     # Generación del enlace y mensaje para WhatsApp
+
+-------------------------------------------------------------------
+Resumen de la estructura:
+* Total de archivos: 14
+* Tamaño total descomprimido: ~51.7 KB (51,726 bytes)
+* Carpetas: 1 carpeta raíz (CatalogOnline) y 2 subcarpetas (css, js)

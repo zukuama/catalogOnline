@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo</title>
+<link rel="stylesheet" href="css/style.css?v=8">
+</head>
+<body>
+<header>
+  <div class="marca">
+    <img id="logo-negocio" hidden alt="Foto del comercio">
+    <div>
+      <h1 id="nombre-negocio"></h1>
+      <p id="slogan"></p>
+    </div>
+  </div>
+  <div class="acciones-header">
+    <a id="btn-admin" href="admin.html">Admin</a>
+    <button id="btn-carrito">🛒 <span id="contador-carrito">0</span></button>
+  </div>
+</header>
+
+<div id="estado-negocio" hidden></div>
+<section id="info-negocio" hidden></section>
+<figure id="banner-promo" hidden style="margin:16px 16px 0;position:relative">
+  <img id="banner-img" alt="Promoción" style="width:100%;border-radius:18px">
+  <figcaption id="banner-texto" style="position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.65);color:#fff;font-weight:700;padding:8px 14px;border-radius:999px"></figcaption>
+</figure>
+
+<input id="buscador" placeholder="Buscar productos..." data-i18n-placeholder="buscar">
+<nav id="categorias"></nav>
+
+<section id="seccion-novedades" hidden>
+  <h2 class="titulo-seccion">✨ Novedades</h2>
+  <div id="novedades"></div>
+</section>
+
+<section id="seccion-ofertas" hidden>
+  <h2 class="titulo-seccion">🔥 Ofertas</h2>
+  <div id="ofertas"></div>
+</section>
+
+<h2 class="titulo-seccion">Catálogo</h2>
+<main id="productos"></main>
+
+<div id="modal-detalle" hidden>
+  <div class="modal-caja">
+    <button id="cerrar-detalle">✕</button>
+    <div id="detalle-foto"></div>
+    <div class="detalle-info">
+      <span id="detalle-codigo" class="codigo"></span>
+      <h2 id="detalle-nombre"></h2>
+      <p id="detalle-descripcion"></p>
+      <p id="detalle-stock" class="stock"></p>
+      <div class="fila">
+        <strong id="detalle-precio" class="detalle-precio"></strong>
+        <div class="cantidad">
+          <button id="detalle-restar">−</button>
+          <span id="detalle-cantidad">1</span>
+          <button id="detalle-sumar">+</button>
+        </div>
+      </div>
+      <button id="detalle-agregar">Agregar al carrito</button>
+    </div>
+  </div>
+</div>
+
+<aside id="panel-carrito">
+  <div class="cabecera-carrito">
+    <h2>Tu pedido</h2>
+    <button id="cerrar-carrito">✕</button>
+  </div>
+  <div id="lista-carrito"></div>
+
+  <div id="datos-pedido">
+    <input id="nombre-cliente" class="campo-carrito" placeholder="Tu nombre *">
+    <div class="opciones-entrega">
+      <label><input type="radio" name="entrega" value="Retiro en el local" checked> 🏪 Retiro</label>
+      <label><input type="radio" name="entrega" value="Envío a domicilio"> 🛵 Envío</label>
+    </div>
+    <input id="direccion-cliente" class="campo-carrito" placeholder="Dirección de entrega *" hidden>
+    <select id="pago-cliente" class="campo-carrito">
+      <option value="Efectivo">💵 Pago en efectivo</option>
+      <option value="Transferencia">🏦 Transferencia</option>
+      <option value="Tarjeta">💳 Tarjeta</option>
+    </select>
+    <textarea id="nota-cliente" class="campo-carrito" rows="2" placeholder="Nota (opcional): sin sal, timbre roto, etc."></textarea>
+  </div>
+
+  <div class="fila total"><span>Total</span><strong id="total-carrito">$0</strong></div>
+  <button id="btn-pedir">Enviar pedido por WhatsApp</button>
+</aside>
+
+<div id="toast"></div>
+<script src="js/idiomas.js?v=1"></script>
+<script type="module" src="js/app.js?v=10"></script>
+</body>

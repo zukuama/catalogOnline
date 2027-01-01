@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/admin.css">
+<style>
+  .barra-sync {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 0 14px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #f3f4f6;
+  }
+  .barra-sync p {
+    margin: 0;
+    font-size: 0.92rem;
+  }
+  .modal-centro {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.55);
+  }
+  .modal-centro[hidden] {
+    display: none;
+  }
+  .modal-caja {
+    width: min(420px, 100%);
+    padding: 20px;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    display: grid;
+    gap: 10px;
+  }
+  .modal-caja h3,
+  .modal-caja p {
+    margin: 0;
+  }
+  .botones-foto {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .botones-foto label {
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    padding: 12px;
+    background: #fff;
+    text-align: center;
+    cursor: pointer;
+  }
+  .botones-foto input {
+    display: none;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Panel Admin</h1><p id="usuario-actual">Modo prueba</p></div>
+  <div class="acciones-header">
+    <button id="btn-ajustes" type="button" title="Ajustes">⚙️</button>
+    <a class="btn-volver" href="index.html">Ver catálogo</a>
+  </div>
+</header>
+
+<main class="admin">
+  <div class="barra-sync">
+    <p id="estado-sync">Modo borrador local · Iniciá sesión con Google para sincronizar</p>
+    <button id="btn-sincronizar" type="button">Guardar y publicar todo</button>
+  </div>
+
+  <form id="formulario">
+    <h2 id="titulo-form">Nuevo producto</h2>
+    <input type="hidden" id="codigo">
+    <input id="nombre" placeholder="Nombre" required>
+    <input id="descripcion" placeholder="Descripción">
+    <div class="dos">
+      <input id="precio" type="number" min="0" placeholder="Precio" required>
+      <input id="precio-anterior" type="number" min="0" placeholder="Precio anterior (oferta)">
+    </div>
+    <input id="stock" type="number" min="0" placeholder="Stock (vacío = sin control)">
+    <div class="dos">
+      <select id="categoria-select"></select>
+      <input id="emoji" placeholder="Emoji, ej 🥤" maxlength="2">
+    </div>
+    <input id="categoria-nueva" placeholder="Nombre de la nueva categoría" hidden>
+    <span>Fotos (hasta 4, de a una)</span>
+    <div class="botones-foto">
+      <label>📷 Sacar foto
+        <input id="foto-camara" type="file" accept="image/*" capture="environment">
+      </label>
+      <label>🖼️ De la galería
+        <input id="foto" type="file" accept="image/*">
+      </label>
+    </div>
+    <div id="miniaturas"></div>
+    <small class="ayuda">La primera foto es la principal. Tocá la ✕ para quitar una.</small>
+    <img id="vista-previa" alt="" hidden>
+    <div class="dos">
+      <select id="estado">
+        <option value="disponible">Disponible</option>
+        <option value="no-disponible">No disponible</option>
+        <option value="oculto">Oculto</option>
+      </select>
+      <label class="check"><input type="checkbox" id="nuevo"> Es nuevo</label>
+    </div>
+    <button class="btn-guardar">Guardar producto</button>
+    <button type="button" id="btn-cancelar" hidden>Cancelar edición</button>
+  </form>
+
+  <section>
+    <div class="fila">
+      <h2>Mis productos</h2>
+      <button id="btn-restablecer" type="button">Restablecer ejemplos</button>
+    </div>
+    <div id="lista-admin"></div>
+  </section>
+</main>
+
+<div id="recortador" hidden>
+  <div class="recortador-caja">
+    <h2>Ajustá la foto</h2>
+    <p>Arrastrá para moverla y usá la barrita para acercar</p>
+    <div id="recorte-escena">
+      <img id="recorte-img" alt="">
+      <div id="recorte-marco"></div>
+    </div>
+    <input id="recorte-zoom" type="range" min="1" max="3" step="0.01" value="1">
+    <div class="recorte-botones">
+      <button type="button" id="recorte-cancelar">Cancelar</button>
+      <button type="button" id="recorte-usar">Usar esta foto</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-ajustes" hidden>
+  <div class="ajustes-caja">
+    <div class="cabecera-ajustes">
+      <h2>⚙️ Ajustes</h2>
+      <button type="button" id="cerrar-ajustes">✕</button>
+    </div>
+
+    <p class="usuario-ajustes">Sesión: <strong id="nombre-usuario">Modo prueba</strong></p>
+
+    <h3>Apariencia</h3>
+    <label>Foto del comercio
+      <input id="ajuste-foto" type="file" accept="image/*">
+    </label>
+    <img id="ajuste-foto-previa" alt="" hidden>
+    <label class="check-ajuste">
+      <input type="checkbox" id="ajuste-mostrar-foto"> Mostrar foto en el catálogo
+    </label>
+    <label>Nombre del negocio
+      <input id="ajuste-negocio" placeholder="Ej: Almacén Don José">
+    </label>
+    <label>Slogan
+      <input id="ajuste-slogan" placeholder="Ej: Pedí y te lo llevamos">
+    </label>
+    <label class="check-ajuste">
+      <input type="checkbox" id="ajuste-mostrar-slogan"> Mostrar slogan en el catálogo
+    </label>
+    <label>Información del negocio
+      <textarea id="ajuste-info" rows="4" placeholder="Ej: Abierto de lunes a sábado de 9 a 21. Hacemos envíos en la zona."></textarea>
+    </label>
+    <label class="check-ajuste">
+      <input type="checkbox" id="ajuste-mostrar-info"> Mostrar información en el catálogo
+    </label>
+    <label>Color principal
+      <select id="ajuste-color">
+        <option value="#16a34a">Verde</option>
+        <option value="#2563eb">Azul</option>
+        <option value="#7c3aed">Violeta</option>
+        <option value="#db2777">Rosa</option>
+        <option value="#ea580c">Naranja</option>
+        <option value="#111827">Negro</option>
+      </select>
+    </label>
+
+    <h3>Horarios</h3>
+    <div class="dos">
+      <label>Abre
+        <input id="ajuste-apertura" type="time">
+      </label>
+      <label>Cierra
+        <input id="ajuste-cierre" type="time">
+      </label>
+    </div>
+    <label class="check-ajuste">
+      <input type="checkbox" id="ajuste-mostrar-horario"> Mostrar abierto/cerrado en el catálogo
+    </label>
+
+    <h3>Mensajería</h3>
+    <label>WhatsApp donde llegan los pedidos
+      <input id="ajuste-whatsapp" type="tel" placeholder="Ej: 11 6403-2664">
+    </label>
+    <small class="ayuda">Escribilo como quieras, nosotros lo acomodamos.</small>
+
+    <button type="button" id="guardar-ajustes">Guardar ajustes</button>
+
+    <hr>
+    <h3>Compartir catálogo</h3>
+    <label>Link de tu catálogo
+      <input id="link-catalogo" readonly>
+    </label>
+    <label>Banner de promoción
+      <input id="ajuste-banner" type="file" accept="image/*">
+    </label>
+    <img id="ajuste-banner-previa" alt="" hidden style="width:100%;border-radius:14px">
+    <label>Texto del banner
+      <input id="ajuste-banner-texto" placeholder="Ej: 2x1 los martes">
+    </label>
+    <label class="check-ajuste">
+      <input type="checkbox" id="ajuste-mostrar-banner"> Mostrar banner en el catálogo
+    </label>
+    <button type="button" id="btn-copiar-link" class="btn-secundario">🔗 Copiar link</button>
+    <button type="button" id="btn-compartir" class="btn-secundario">📤 Compartir</button>
+    <a id="btn-compartir-whatsapp" class="btn-secundario" target="_blank" rel="noopener">💬 Compartir por WhatsApp</a>
+    <small class="ayuda">Pegá este link en tu estado de WhatsApp, Instagram o donde quieras recibir pedidos.</small>
+
+    <hr>
+    <button type="button" id="btn-terminos" class="btn-secundario">Términos y condiciones</button>
+    <div id="texto-terminos" hidden>
+      <p>Al usar este servicio aceptás que el catálogo es una herramienta de exhibición y toma de pedidos. Los precios, stock y disponibilidad son responsabilidad del negocio que lo publica.</p>
+      <p>Los pedidos se confirman por WhatsApp entre el cliente y el negocio. La plataforma no procesa pagos ni se responsabiliza por entregas, cambios o devoluciones.</p>
+      <p>El servicio puede tener interrupciones o demoras por mantenimiento. Nos reservamos el derecho de actualizar estos términos.</p>
+    </div>
+    <a id="btn-soporte" class="btn-secundario" target="_blank" rel="noopener"
+       href="https://wa.me/5491164032664?text=Hola,%20necesito%20soporte%20t%C3%A9cnico%20con%20mi%20cat%C3%A1logo">
+      🛟 Soporte técnico
+    </a>
+    <small class="ayuda">Respondemos por WhatsApp. La respuesta puede estar sujeta a demoras según el horario.</small>
+    <button type="button" id="btn-cerrar-sesion" class="btn-secundario peligro">Cerrar sesión</button>
+  </div>
+</div>
+
+<div id="modal-salida" class="modal-centro" hidden>
+  <div class="modal-caja">
+    <h3>¿Guardar todos estos cambios?</h3>
+    <p>Detectamos ediciones en tu borrador local antes de salir.</p>
+    <button id="modal-salida-guardar" type="button">Guardar y publicar</button>
+    <button id="modal-salida-descartar" type="button">Salir sin guardar</button>
+    <button id="modal-salida-cancelar" type="button">Seguir editando</button>
+  </div>
+</div>
+
+<div id="modal-aviso-unico" class="modal-centro" hidden>
+  <div class="modal-caja">
+    <h3>Aviso de sincronización</h3>
+    <p>Cada vez que usted publique cambios, las fotos se guardan en su Google Drive y los datos en el catálogo.</p>
+    <button id="modal-aviso-aceptar" type="button">Entendido</button>
+  </div>
+</div>
+
+<script type="module" src="js/admin.js?v=11"></script>
+</body>
+</html>
